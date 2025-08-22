@@ -53,3 +53,5 @@ You should not change anything here, but you may need to pull the changes from t
 Git only tracks actual files, so if you want to track a directory, you have to put a file in it.
 An empty .gitkeep file (it could be named anything, but this is a common naming convention) is added to a directory that we want to track so that it is no longer empty.
 You can safely remove a .gitkeep file once the directory has other files in it, but I occasionally use them in template repositories like this one to make sure we're using the same folder names.
+
+Edited here to practice git.
