@@ -1,22 +1,24 @@
+// @author: Preston Quade
+
 package TilesGame;
 
 import java.util.ArrayList;
 import java.util.List;
 
-enum Color {
-    BLACK, WHITE, BLUE, RED, GREEN, YELLOW, ORANGE
-}
-
-enum Shape {
-    CIRCLE, SQUARE, TRIANGLE
-}
-
+// Tile class represents a tile in the game with color, shape, and number attributes.
 public class Tile {
+
+    enum Color {
+        BLACK, WHITE, BLUE, RED, GREEN, YELLOW, ORANGE
+    }
+
+    enum Shape {
+        CIRCLE, SQUARE, TRIANGLE
+    }
 
     private Color color;
     private Shape shape;
     private int tileNum;
-    private List<Object> features;
 
     public Color getColor() {
         return color;
@@ -42,17 +44,22 @@ public class Tile {
         this.tileNum = tileNum;
     }
 
-    // I want this to list all the features, Color, Shape, etc., so that they can be removed and cleared from the tile.
-    public void setFeatures() {
-        this.features = new ArrayList<Object>();
-        features.add(color);
-        features.add(shape);
-        features.add(tileNum);
+    public void clearColor() {
+        this.color = null;
     }
 
-    // If all tiles are clear then the came will be won
+    public void clearShape() {
+        this.shape = null;
+    }
+
+    public void clearTileNum() {
+        this.tileNum = 0;
+    }
+
+
+    // If all features are clear then the came will be won
     public boolean isClear(Tile tile) {
-        return features.isEmpty();
+        return color == null && shape == null && tile.getColor() == null;
     }
 
     public static void main(String[] args) {
