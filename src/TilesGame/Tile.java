@@ -27,7 +27,19 @@ public class Tile {
         return tileNum;
     }
 
-    public static void main(String[] args) {
 
+    // Method for testing purposes
+    public static void main(String[] args) {
+        // Example usage
+        List<TileLayer> layers = new ArrayList<>();
+        layers.add(new TileLayer(TileLayer.Shape.CIRCLE, TileLayer.Color.RED));
+        layers.add(new TileLayer(TileLayer.Shape.SQUARE, TileLayer.Color.BLUE));
+
+        Tile tile = new Tile(layers, 1);
+        System.out.println("Tile Number: " + tile.getTileNum());
+        for (TileLayer layer : tile.getLayers()) {
+            System.out.println("Layer Shape: " + layer.getShape() + ", Color: " + layer.getColor());
+        }
     }
+
 }

@@ -19,4 +19,5 @@ public class TileLayer {
     public void setShape(Shape shape) { this.shape = shape; }
 
     public void setColor(Color color) { this.color = color; }
+
 }
