@@ -1,4 +1,7 @@
 package TilesGame;
+// @author Preston Quade
+// Display class to visualize the game board using JavaFX
+
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -14,9 +17,10 @@ import javafx.stage.Stage;
 import java.awt.*;
 import java.util.List;
 
+
 public class Display extends Application {
-    private static final int TILE_SIZE = 60;
-    private static final int NUM_TILES = 30; // Example: 3 rows x 4 cols
+    private static final int TILE_SIZE = 100;
+    private static final int NUM_TILES = 30;
 
     public static void main(String[] args) { launch(args); }
 
@@ -43,7 +47,7 @@ public class Display extends Application {
             int col = i % numCols;
             tilePane.setOnMouseClicked(e -> {
                 System.out.println("Clicked tile " + tile.getTileNum());
-                // Add game logic here (e.g., select, remove, etc.)
+                // Add logic to handle tile selection and matching
             });
             grid.add(tilePane, col, row);
         }
@@ -57,11 +61,9 @@ public class Display extends Application {
         Paint color = javafx.scene.paint.Color.valueOf(layer.getColor().name());
         switch (layer.getShape()) {
             case CIRCLE:
-                Circle circle = new Circle(TILE_SIZE / 2.5, color);
-                return circle;
+                return new Circle(TILE_SIZE / 2.5, color);
             case SQUARE:
-                Rectangle rect = new Rectangle(TILE_SIZE, TILE_SIZE, color);
-                return rect;
+                return new Rectangle(TILE_SIZE, TILE_SIZE, color);
             case TRIANGLE:
                 Polygon triangle = new Polygon();
                 triangle.getPoints().addAll(
@@ -71,6 +73,8 @@ public class Display extends Application {
                 );
                 triangle.setFill(color);
                 return triangle;
+            case RECTANGLE:
+                return new Rectangle(TILE_SIZE, TILE_SIZE / 2, color);
             default:
                 return new Label("?");
         }

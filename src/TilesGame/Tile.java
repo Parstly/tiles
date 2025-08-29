@@ -4,17 +4,20 @@ package TilesGame;
 
 import java.util.ArrayList;
 import java.util.List;
-
-// Tile class represents a tile in the game with color, shape, and number attributes.
+// @author Preston Quade
+// Tile class represents a tile in the game with color, shape, and number identifier.
+// Each tile can have multiple layers.
 public class Tile {
     private List<TileLayer> layers;
     private int tileNum;
 
+    // Constructor to initialize layers and tile number
     public Tile(List<TileLayer> layers, int tileNum) {
         this.layers = new ArrayList<>(layers);
         this.tileNum = tileNum;
     }
 
+    // Getters and setters
     public List<TileLayer> getLayers() {
         return layers;
     }

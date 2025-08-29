@@ -1,6 +1,7 @@
 package TilesGame;
 // @author Preston Quade
-
+// Board class to manage the collection of tiles and properly generates pairs of tiles that match, holding the tiles
+// in a list and shuffling them to randomize their positions.
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,8 +13,8 @@ public class Board {
     final int NUMLAYERS = 5;
 
     public Board(int numTiles) {
-        if (numTiles <= 0 || numTiles % 2 != 0) {
-        System.out.println("Invalid number of tiles. Must be even and between 20-50!");
+        if (numTiles <= 0 || numTiles % 2 != 0 || numTiles < 30 || numTiles > 50) {
+        System.out.println("Invalid number of tiles. Must be even and between 30-50!");
             System.exit(0);
         }
 
