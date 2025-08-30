@@ -1,27 +1,66 @@
+/**
+ *
+ * @author Preston Quade
+ * TileLayer class represents a layer of a tile with specific shape and color.
+ * Each layer has a shape and a color, and the class provides methods to get and set these properties.
+ * It also includes a static method to get the allowed colors for a given shape.
+ *
+ */
+
+
 package TilesGame;
-// @author Preston Quade
-// TileLayer class represents a layer of a tile with specific shape and color.
+
+import java.util.EnumSet;
+import java.util.Set;
+
+
 public class TileLayer {
     // Enums for shape and color
-    public enum Shape { CIRCLE, SQUARE, TRIANGLE, RECTANGLE }
-    public enum Color { BLACK, WHITE, BLUE, RED, GREEN, YELLOW, ORANGE }
+    public enum Shape { SQUARE, TRIANGLE, CIRCLE }
+    public enum Color { BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, PINK, GREY, CYAN, CORAL, MAROON, NAVY, PERU, BLACK }
 
     private Shape shape;
     private Color color;
 
-    // Constructor to initialize shape and color
+    /**
+     * Constructor to initialize the tile layer with a shape and color.
+      * @param shape shape of the layer
+     * @param color color of the layer
+     */
     public TileLayer(Shape shape, Color color) {
         this.shape = shape;
         this.color = color;
     }
 
-    // Getters and setters
+    /**
+     * Getter for the shape of the tile layer.
+      * @return shape
+     */
     public Shape getShape() { return shape; }
 
+    /**
+     * Getter for the color of the tile layer.
+     * @return color
+     */
     public Color getColor() { return color; }
 
-    public void setShape(Shape shape) { this.shape = shape; }
 
-    public void setColor(Color color) { this.color = color; }
-
+    /**
+     * Static method to get the allowed colors for a given shape so that the shapes are distinguishable
+     * when on top of each other.
+     * @param shape the shape for which to get the allowed colors
+     * @return a set of allowed colors for the specified shape
+     */
+    public static Set<Color> getShapeColors(Shape shape) {
+        switch (shape) {
+            case SQUARE:
+                return EnumSet.of(Color.BLUE, Color.RED, Color.GREEN, Color.CORAL, Color.BLACK);
+            case TRIANGLE:
+                return EnumSet.of(Color.YELLOW, Color.ORANGE, Color.PURPLE, Color.MAROON);
+            case CIRCLE:
+                return EnumSet.of(Color.PINK, Color.CYAN, Color.GREY, Color.NAVY, Color.PERU);
+            default:
+                return EnumSet.noneOf(Color.class);
+        }
+    }
 }

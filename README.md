@@ -1,8 +1,8 @@
 # Tiles Game
 
-@author Preston Quade. This is a game where you will match tiles on a board based on 
+This is a game where you will match tiles on a board based on 
 the color and shapes, each match will give you points and remove the layer that was matched.
-The Game ends when you clear all of the tiles.
+The Game ends when you clear all the tiles.
 
 ## Description of project
 This is a simple tile matching game implemented in Java.
@@ -18,7 +18,7 @@ Each layer has a shape and a color.
 
 ### Board.java
 This file contains the Board class, which represents the game board. The board is essentially a list
-which holds all of the tiles in the game. It also contains methods for properly inistializing pairs of tiles
+which holds all the tiles in the game. It also contains methods for properly inistializing pairs of tiles
 so that there will always be a match for every tile on the board.
 
 ### Display.java

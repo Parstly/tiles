@@ -1,41 +1,103 @@
+/**
+ *
+ * @author Preston Quade
+ * GameLoop class to manage the game state, including score, board, and game logic.
+ *
+ */
+
+
 package TilesGame;
-// @author Preston Quade
 
-import javafx.application.Application;
-
-// GameLoop class to manage the main game loop and interactions
-// loops through with given parameter that will be the number of tiles, and will call the tile creation method.
-// will have multiple layers of different shapes that are different colors, but the layers have to match atleast
-// one other tile on the board in shape and color.
-//public class GameLoop extends Application {
-//    public static void main(String[] args) {
-//        launch(args);
-//    }
-//
-//}
+import java.util.List;
 
 
-// The game loop wil need to initialize the amount of tiles that is input and the input must be even.
-// Then it will ask how many layers each tile will have, then loop through each tile creating one layer at a time.
-// during this it will make sure that for layer one of each tile, there is at least one other tile that has the same
-// shape and color, then move on to the next layer and repeat the process until all layers are filled.
-// Once all tiles are created, it will shuffle the tiles and place them on the board in random positions.
-// The game loop will then start the game, allowing the player to select tiles and check for matches.
-// If a match is found, the tiles will be removed from the board and the player will score points.
-// The game will continue until all tiles are matched or the player decides to quit.
-// The game loop will also handle the end of the game, displaying the player's score and asking if they want to play again.
-// If the player chooses to play again, the game loop will restart the process from the beginning.
 public class GameLoop {
-    public static void main(String[] args) {
-        System.out.println("Welcome to the Tile Matching Game!");
-        // Initialize game parameters
-        int numberOfTiles = 8; // Example: must be even
-        int layersPerTile = 2; // Example: number of layers per tile
-        // Create and shuffle tiles
-        // Place tiles on the board
-        // Start game loop
-        // Handle player interactions
-        // End game and display score
-        System.out.println("Game Over! Thanks for playing.");
+    public int currentStreak;
+    public int longestStreak;
+    public Board board;
+
+    /**
+     * Initializes the game with a specified number of tiles.
+     * @param numTiles the number of tiles to initialize the game with (must be even and between 30-50)
+     */
+    public void initializeGame(int numTiles) {
+        if (numTiles % 2 != 0 || numTiles < 30 || numTiles > 50) {
+            System.out.println("Invalid number of tiles. Must be even and between 30-50!");
+            System.exit(0);
+        }
+        this.board = new Board(numTiles);
+        this.currentStreak = 0;
+        this.longestStreak = 0;
+    }
+
+    /**
+     * Removes a layer from a tile at the specified index.
+     * If the tile has no more layers after removal, it is removed from the board.
+     * @param tile the tile from which to remove the layer
+     * @param index the index of the layer to remove
+     */
+    public void removeLayer(Tile tile, int index) {
+        List<TileLayer> layers = tile.getLayers();
+        if (index >= 0 && index < layers.size()) {
+            layers.remove(index);
+            if (layers.isEmpty()) {
+                board.removeTile(tile);
+            }
+        }
+    }
+
+    /**
+     * Checks if two tiles have a matching layer (same shape and color).
+     * @param tile1 the first tile to compare
+     * @param tile2 the second tile to compare
+     * @return true if there is a matching layer, false otherwise
+     */
+    public boolean isMatch(Tile tile1, Tile tile2) {
+        List<TileLayer> layers1 = tile1.getLayers();
+        List<TileLayer> layers2 = tile2.getLayers();
+        for (TileLayer layer1 : layers1) {
+            for (TileLayer layer2 : layers2) {
+                if (layer1.getShape() == layer2.getShape() && layer1.getColor() == layer2.getColor()) {
+                    return true;
+                }
+            }
+        }
+        currentStreak = 0;
+        return false;
+    }
+
+    /**
+     * Finds the indices of the matching layers in two tiles.
+     * Returns an array with the indices of the matching layers in tile1 and tile2, or null if no match is found.
+     * @param tile1 the first tile to compare
+     * @param tile2 the second tile to compare
+     * @return an array of two integers representing the indices of the matching layers, or null if no match is found
+     */
+    public int[] getMatchingLayerIndices(Tile tile1, Tile tile2) {
+        List<TileLayer> layers1 = tile1.getLayers();
+        List<TileLayer> layers2 = tile2.getLayers();
+        for (int i = 0; i < layers1.size(); i++) {
+            for (int j = 0; j < layers2.size(); j++) {
+                if (layers1.get(i).getShape() == layers2.get(j).getShape() &&
+                        layers1.get(i).getColor() == layers2.get(j).getColor()) {
+                    currentStreak += 1;
+                    if (currentStreak > longestStreak) {
+                        longestStreak = currentStreak;
+                    }
+                    return new int[]{i, j};
+                }
+            }
+        }
+        currentStreak = 0;
+        return null;
+    }
+
+    /**
+     * Checks if the game is over (i.e., all tiles have been removed).
+     * @return true if the game is over, false otherwise
+     */
+    public boolean isGameOver() {
+        return board.getTiles().isEmpty();
     }
 }
+
