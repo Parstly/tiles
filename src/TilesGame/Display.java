@@ -112,7 +112,7 @@ public class Display extends Application {
         }
 
         // Check for a match
-        int[] matchIndices = gameLoop.getMatchingLayerIndices(selectedTile, tile);
+        int[] matchIndices = gameLoop.getMatchingLayer(selectedTile, tile);
         if (matchIndices != null) {
             gameLoop.removeLayer(selectedTile, matchIndices[0]);
             gameLoop.removeLayer(tile, matchIndices[1]);
@@ -180,6 +180,22 @@ public class Display extends Application {
                 );
                 triangle.setFill(color);
                 return triangle;
+            case STAR:
+                Polygon star = new Polygon();
+                star.getPoints().addAll(
+                        40.0, 0.0,
+                        50.0, 30.0,
+                        80.0, 30.0,
+                        55.0, 50.0,
+                        65.0, 80.0,
+                        40.0, 60.0,
+                        15.0, 80.0,
+                        25.0, 50.0,
+                        0.0, 30.0,
+                        30.0, 30.0
+                );
+                star.setFill(color);
+                return star;
             default:
                 return null;
         }

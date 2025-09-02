@@ -47,37 +47,17 @@ public class GameLoop {
     }
 
     /**
-     * Checks if two tiles have a matching layer (same shape and color).
-     * @param tile1 the first tile to compare
-     * @param tile2 the second tile to compare
-     * @return true if there is a matching layer, false otherwise
-     */
-    public boolean isMatch(Tile tile1, Tile tile2) {
-        List<TileLayer> layers1 = tile1.getLayers();
-        List<TileLayer> layers2 = tile2.getLayers();
-        for (TileLayer layer1 : layers1) {
-            for (TileLayer layer2 : layers2) {
-                if (layer1.getShape() == layer2.getShape() && layer1.getColor() == layer2.getColor()) {
-                    return true;
-                }
-            }
-        }
-        currentStreak = 0;
-        return false;
-    }
-
-    /**
      * Finds the indices of the matching layers in two tiles.
      * Returns an array with the indices of the matching layers in tile1 and tile2, or null if no match is found.
      * @param tile1 the first tile to compare
      * @param tile2 the second tile to compare
      * @return an array of two integers representing the indices of the matching layers, or null if no match is found
      */
-    public int[] getMatchingLayerIndices(Tile tile1, Tile tile2) {
+    public int[] getMatchingLayer(Tile tile1, Tile tile2) {
         List<TileLayer> layers1 = tile1.getLayers();
         List<TileLayer> layers2 = tile2.getLayers();
-        for (int i = 0; i < layers1.size(); i++) {
-            for (int j = 0; j < layers2.size(); j++) {
+        for (int i = layers1.size() -1; i >= 0; i--) {
+            for (int j = layers2.size() -1; j >= 0; j--) {
                 if (layers1.get(i).getShape() == layers2.get(j).getShape() &&
                         layers1.get(i).getColor() == layers2.get(j).getColor()) {
                     currentStreak += 1;

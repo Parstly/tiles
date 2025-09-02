@@ -1,27 +1,21 @@
 # Tiles Game
 
-This is a game where you will match tiles on a board based on 
-the color and shapes, each match will give you points and remove the layer that was matched.
+This is a version of the NY times tiles puzzle game. 
+
+## How to play
+To play a board of tiles will be generated, and you must 
+click two different tiles to compare. Each match will give you points and remove the layer that was matched.
 The Game ends when you clear all the tiles.
 
 ## Description of project
-This is a simple tile matching game implemented in Java.
+The main method to run the game is in the Display.java file.
+The display class is responsible for creating the GUI and handling user interactions through clickable tiles.
+Most of the game methods are called from the GameLoop.java class. Board.java is responsible for creating the board and 
+handling the tiles. Tile.java is responsible for creating the tiles and their properties. TileLayer.java is used to
+create the layers for each tile.
 
-### Tile.java
-This file contains the Tile class, which represents a single tile in the game.
-Each tile will hold tile layers which consist of different shapes and colors. If you match two tiles
-their layers will be removed.
+### Potential improvements
+- Add a timer to the game
+- Add more variety to layers, ie. different locations for shapes.
 
-### TileLayer.java
-This file contains the TileLayer class, which represents a single layer of a tile. 
-Each layer has a shape and a color.
-
-### Board.java
-This file contains the Board class, which represents the game board. The board is essentially a list
-which holds all the tiles in the game. It also contains methods for properly inistializing pairs of tiles
-so that there will always be a match for every tile on the board.
-
-### Display.java
-This file contains the Display class, which is the GUI for the game. It is responsible for displaying the game
-board and score.
 

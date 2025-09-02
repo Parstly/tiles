@@ -16,7 +16,7 @@ import java.util.Random;
 
 public class Board {
     private List<Tile> tiles;
-    final int NUMLAYERS = 3;
+    final int NUMLAYERS = 4;
 
     /**
      * Constructor to initialize the board with a specified number of tiles.
@@ -40,18 +40,23 @@ public class Board {
                     shape = TileLayer.Shape.SQUARE;
                 } else if (layer == 1) {
                     shape = TileLayer.Shape.TRIANGLE;
-                } else {
+                } else if (layer == 2) {
                     shape = TileLayer.Shape.CIRCLE;
+                } else {
+                    shape = TileLayer.Shape.STAR;
                 }
                 List <TileLayer.Color> allowedColors = new ArrayList<>(TileLayer.getShapeColors(shape));
                 TileLayer.Color color = allowedColors.get(random.nextInt(allowedColors.size()));
-                pairs.add(new TileLayer(shape, color));
+                if (random.nextDouble() > 0.3) {
+                    // 80% chance to add layer for more randomness
+                    pairs.add(new TileLayer(shape, color));
+                }
             }
 
             // Shuffle and assign pairs to tiles
             List<Integer> randomizer = new ArrayList<>();
             for (int i = 0; i < numTiles; i++) randomizer.add(i);
-            Collections.shuffle(randomizer, random);
+            Collections.shuffle(randomizer);
             int index = 0;
             for (TileLayer pair : pairs) {
                 tiles.get(randomizer.get(index++)).getLayers().add(pair);

@@ -16,8 +16,9 @@ import java.util.Set;
 
 public class TileLayer {
     // Enums for shape and color
-    public enum Shape { SQUARE, TRIANGLE, CIRCLE }
-    public enum Color { BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, PINK, GREY, CYAN, CORAL, MAROON, NAVY, PERU, BLACK }
+    public enum Shape { SQUARE, TRIANGLE, CIRCLE, STAR }
+    public enum Color { BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, PINK,
+        GREY, CYAN, CORAL, MAROON, NAVY, PERU, BLACK, BISQUE, GOLD, LIME, TEAL, VIOLET }
 
     private Shape shape;
     private Color color;
@@ -59,6 +60,8 @@ public class TileLayer {
                 return EnumSet.of(Color.YELLOW, Color.ORANGE, Color.PURPLE, Color.MAROON);
             case CIRCLE:
                 return EnumSet.of(Color.PINK, Color.CYAN, Color.GREY, Color.NAVY, Color.PERU);
+            case STAR:
+                return EnumSet.of(Color.BISQUE, Color.GOLD, Color.LIME, Color.TEAL, Color.VIOLET);
             default:
                 return EnumSet.noneOf(Color.class);
         }
